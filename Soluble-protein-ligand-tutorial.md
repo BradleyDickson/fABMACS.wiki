@@ -6,7 +6,7 @@ As fABMACS can be used to efficiently sample the free energy landscape of ligand
 
 **Before aBMD simulation, do not use a fABMACS during EM/NVT/NPT equilibration steps**
 
-## Crystallographic pose available
+## Beginning from ligand bound pose
 Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded degrees of freedom) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
 
 ### Step 1: Define the cylinder coordinates
@@ -108,3 +108,6 @@ Step 3: Patching and building fABMACS
 3 = the RMSD at which point a harmonic restraint will be applied (keeps the ligand inside the cylinder without going out the top)
 cylinder = cylinder restraint type
 ```
+
+### Step 4: Running fABMACS
+To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm prod2`. 
