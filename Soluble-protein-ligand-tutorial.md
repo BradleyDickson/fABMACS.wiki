@@ -96,6 +96,8 @@ Info) Added new Atoms label LIG167:NAM
 * With the CV list, edit the contents of `array` in [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) and run `bash getReference.sh isob.gro > Reference`.  Move the reference file to the aMBD directory.
 
 Step 3: Patching and building fABMACS
+* Inside your aBMD simulation folder, [download fABMACS](https://github.com/BradleyDickson/fABMACS) and make a new file in the top fABMACS directory named list. List will contain our atom list: `2096 2098 2104 2102 2100 2106 2107 2108`
+
 * Following instructions on the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 3 cylinder` where:
 ``` 
 480 = the Number of bins that will span the CV space
