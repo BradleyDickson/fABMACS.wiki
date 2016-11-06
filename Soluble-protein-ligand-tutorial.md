@@ -91,5 +91,6 @@ Info) y: 43.529999
 Info) z: 27.530001
 Info) Added new Atoms label LIG167:NAM
 ```
+* For the above CVs, our atomlist will be: `2096 2098 2104 2102 2100 2106 2107 2108`
 
-* With the CV list, edit the contents of `array` in getReference.sh and run `bash getReference.sh isob.gro > Reference`. For the manuscript, Move the reference file to the aMBD directory.
+* With the CV list, edit the contents of `array` in [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) and run `bash getReference.sh isob.gro > Reference`. , Move the reference file to the aMBD directory.
