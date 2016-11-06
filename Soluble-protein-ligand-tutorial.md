@@ -110,4 +110,4 @@ cylinder = cylinder restraint type
 ```
 
 ### Step 4: Running fABMACS
-To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm prod2`. 
+To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
