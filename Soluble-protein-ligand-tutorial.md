@@ -67,7 +67,7 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 
 ### Step 2: Pick CV atoms and obtain reference positions
 The fABMACS currently supports two RMSD collective variables (CVs). To maximize computational performance, we typically select 4 atoms per CV that both sample relevant functional groups and minimize unneeded degrees of freedom (only use heavy atoms in CV).
-* Once again, click `1` on your keyboard or select `mouse->label->atoms` from your VMD main window and obtain atom ID's which will be printed to the VMD terminal or Tk console when selected. To capture the *puckering* of the 7-membered ring, two sets of 4 atoms were selected and highlighted below in *purple* (CV1) or *orange* (CV2).
+* Once again, click `1` on your keyboard or select `mouse->label->atoms` from your VMD main window and obtain atom ID's which will be printed to the VMD terminal or Tk console when selected. To capture the *puckering* of the 7-membered ring, two sets of 4 atoms were selected and highlighted below in *purple* (CV1) or *orange* (CV2). 
 
 
 ![CVsel](https://github.com/ParkerdeWaal/fABMACSTutorialImages/blob/master/CVsel.png?raw=true)
@@ -90,5 +90,6 @@ Info) y: 43.529999
 Info) z: 27.530001
 Info) Added new Atoms label LIG167:NAM
 ```
+* `2096 2098 2104 2102 2100 2106 2107 2108`
 
-*
+* With t
