@@ -1,5 +1,3 @@
-# Soluble protein-ligand
-
 This tutorial will guide users through the process of setting up, performing and evaluating adaptively biased molecular dynamic (aBMD) simulations for a protein-ligand simulation system. Specifically, we will replicate the studies of BRD4 (bromodomain-containing protein 4) binding to a clinically relevant inhibitor published in the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776). This guide assumes basic familiarity with VMD and GROMACS and will not cover basic ligand parameterization nor system construction/equilibration (we refer users to VMD or GROMACS tutorials for these steps). 
 
 As fABMACS can be used to efficiently sample the free energy landscape of ligand binding for both known and unknown poses, two walkthroughs are provided below to illustrate usage of different restraint types to explore both scenarios. In the first we assume that a crystallographic position of the protein-ligand compex is available and in the second we assume that no crystallographic bound is available.
