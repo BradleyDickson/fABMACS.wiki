@@ -96,5 +96,13 @@ Info) Added new Atoms label LIG167:NAM
 * With the CV list, edit the contents of `array` in [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) and run `bash getReference.sh isob.gro > Reference`.  Move the reference file to the aMBD directory.
 
 Step 3: Patching and building fABMACS
-* Following instructions on the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 3 cylinder`
-where 480 = the Number of bins that will span the CV space
+* Following instructions on the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 3 cylinder` where:
+``` 
+480 = the Number of bins that will span the CV space
+8 = total number of atoms in the CVs
+4 = the number of atoms in CV1
+4 = the number of atoms in CV2
+6 = the maximum value for any RMSD CV
+3 = the RMSD at which point a harmonic restraint will be applied (keeps the ligand inside the cylinder without going out the top)
+cylinder = cylinder restraint type
+```
