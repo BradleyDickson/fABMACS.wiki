@@ -72,6 +72,7 @@ The fABMACS currently supports two RMSD collective variables (CVs). To maximize 
 
 ![CVsel](https://github.com/ParkerdeWaal/fABMACSTutorialImages/blob/master/CVsel.png?raw=true)
 
+* For each atom in the CV, obtain the index and save the file to a .txt file
 ```
 Info) picked atom: 
 Info) ------------
@@ -90,6 +91,5 @@ Info) y: 43.529999
 Info) z: 27.530001
 Info) Added new Atoms label LIG167:NAM
 ```
-* `2096 2098 2104 2102 2100 2106 2107 2108`
 
-* With t
+* With the CV list, edit the contents of `array` in getReference.sh and run `bash getReference.sh isob.gro > Reference`. For the manuscript, Move the reference file to the aMBD directory.
