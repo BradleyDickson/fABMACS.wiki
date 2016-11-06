@@ -7,9 +7,46 @@ As fABMACS can be used to efficiently sample the free energy landscape of ligand
 **Before aBMD simulation, do not use a fABMACS during EM/NVT/NPT equilibration steps**
 
 ## Crystallographic pose available
-Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded degrees of freedom) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be f
+Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded degrees of freedom) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
 
 ### Step 1: Define the cylinder coordinates
 * After NPT equilibration with native GROMACS (*Not fABMACS*), open the resulting `npt.gro` in VMD and display both the protein and ligand.
-* In either the VMD terminal window or Tk console, display the periodic box with `pdb box_draw`
-* 
+* In either the VMD terminal window or Tk console, display the periodic box with `pdb box_draw` which should render as blue box around your protein
+* Change your VMD selection type to atoms by clicking `1` on your keyboard or by selecting `mouse->label->atoms` from your VMD main window. Visualizing a path that will become a cylinder, select any two atoms in your system and obtain their coordinates from the VMD terminal window.
+For this example, I have selected two atoms from [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) within the ligand named `CAO` and `NAH` which are draw here as spheres: ![atomSelection](https://raw.githubusercontent.com/ParkerdeWaal/fABMACSTutorialImages/master/atomSelection.png)
+* extract the X,Y,Z coordinates for each atom from the VMD terminal window
+```
+vmd > Info) picked atom: 
+Info) ------------
+Info) molecule id: 0
+Info) trajectory frame: 0
+Info) name: NAH
+Info) type: NAH
+Info) index: 2106
+Info) residue: 125
+Info) resname: LIG
+Info) resid: 167
+Info) chain: X
+Info) segname: 
+Info) x: 34.430000 <--- X coordinate
+Info) y: 46.369999 <--- Y coordinate
+Info) z: 24.580000 <--- Z coordinate
+Info) picked atom: 
+Info) ------------
+Info) molecule id: 0
+Info) trajectory frame: 0
+Info) name: CAO
+Info) type: CAO
+Info) index: 2109
+Info) residue: 125
+Info) resname: LIG
+Info) resid: 167
+Info) chain: X
+Info) segname: 
+Info) x: 33.849998 <--- X coordinate
+Info) y: 42.270000 <--- Y coordinate
+Info) z: 28.629999 <--- Z coordinate
+```
+and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43 46.37 24.58} radius 10  resolution 50` in the VMD terminal or Tk window. To make the cylinder transparent, type `draw material Transparent`.
+
+* lol
