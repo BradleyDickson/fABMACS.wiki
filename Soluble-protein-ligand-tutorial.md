@@ -80,7 +80,7 @@ Info) molecule id: 0
 Info) trajectory frame: 0
 Info) name: NAM
 Info) type: NAM
-Info) index: 2095 <---- Atom index here
+Info) index: 2095 <---- Atom index here + 1 = 2096 (B/C VMD starts at 0)
 Info) residue: 125
 Info) resname: LIG
 Info) resid: 167
