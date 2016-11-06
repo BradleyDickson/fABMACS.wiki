@@ -49,4 +49,10 @@ Info) z: 28.629999 <--- Z coordinate
 ```
 and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43 46.37 24.58} radius 10  resolution 50` in the VMD terminal or Tk window. To make the cylinder transparent, type `draw material Transparent`.
 
-* lol
+* To extend the cylinder, use `ipython -i` [scaleLine.py](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/scaleLine.py) (or any [other solution](http://stackoverflow.com/questions/25012103/extending-a-line-between-2-points-in-3d-space)) by setting `A = np.array([33.84,42.27,28.63])` and `B = np.array([34.43,46.37,24.58])` and running `extendB(6)`.
+* Visually inspect the new cylinder by typing `draw cylinder {33.84 42.27 28.63} {37.38 66.87 4.33} radius 10 resolution 50` in the VMD or Tk console:
+![cylinder](https://github.com/ParkerdeWaal/fABMACSTutorialImages/blob/master/finalCylinder.png?raw=true)
+
+ *If possible try and keep the ligand cylinder within the periodic image to prevent unwanted forces acting on the ligand*
+
+* In your aBMD simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **NM**.
