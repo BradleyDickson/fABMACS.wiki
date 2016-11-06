@@ -55,4 +55,12 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 
  *If possible try and keep the ligand cylinder within the periodic image to prevent unwanted forces acting on the ligand*
 
-* In your aBMD simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **NM**.
+* In your aBMD simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **NM**. So our `cylpoints` will contain:
+```
+3.384 
+4.227 
+2.863
+3.738 
+6.687 
+0.433
+```
