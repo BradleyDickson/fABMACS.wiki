@@ -145,5 +145,5 @@ For a detailed explanation of these values, users are encouraged to read the [fA
 ### Step 5: Analysis
 Every 50,000 steps, fABMACS will update the following files with information regarding the simulations:
 * fort.88 contains RMSD values for both CV1 and CV2. To plot with gnuplot: `plot'fort.88' u 1:2 w lp, 'fort.88' u 1:2 w lp`
-* fort.81 contains XYZ formatted coordinates for the CV atoms (can be viewed in VMD by loading as an XYZ file)
+* fort.81 contains XYZ formatted coordinates for the CV atoms (can be viewed in VMD by loading as an XYZ file and representing the atoms as VdW)
 * freeE contains the 3d free energy landscape in kcal/mol. To plot with gnuplot `plot'freeE' u 1:2:3 w image`
