@@ -110,5 +110,30 @@ Step 3: Patching and building fABMACS
 cylinder = cylinder restraint type
 ```
 
-### Step 4: Running fABMACS
+### Step 4: Select Parameters and Running fABMACS
+At this point we should have the following files within our aBMD folder: `cylpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
+
+* Make a new file named `params.in` and add the following information:
+```
+300.0
+0.9
+0.1
+20.0
+7.06275 7.06275 7.06275
+1.3
+20.0
+0
+```
+Where 
+```
+300.0 = Simulation Temperature (K)
+0.9 = b 
+0.1 = c
+20.0 = alpha
+7.06275 7.06275 7.06275 = X,Y,Z dimensions of the simulation unit cell
+1.3 = Cylinder radius (nm)
+20.0 = power scale 
+0 = new aBMD simulation
+```
+
 To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
