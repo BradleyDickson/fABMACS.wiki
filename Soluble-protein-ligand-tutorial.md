@@ -56,7 +56,7 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 
  *If possible try and keep the ligand cylinder within the periodic image to prevent unwanted forces acting on the ligand*
 
-* In your mABP simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **NM**. So our `cylpoints` will contain:
+* In your mABP simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **nm**. So our `cylpoints` will contain:
 ```
 3.384 
 4.227 
@@ -67,7 +67,7 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 ```
 
 ### Step 2: Pick CV atoms and obtain reference positions
-The fABMACS currently supports two RMSD collective variables (CVs). To maximize computational performance, we typically select 4 atoms per CV that both sample relevant functional groups and minimize unneeded degrees of freedom (only use heavy atoms in CV).
+fABMACS currently supports two RMSD collective variables (CVs). To maximize computational performance, typically select 4 atoms per CV that capture a _____ and  and minimize unneeded degrees of freedom (only use heavy atoms in CVs).
 * Once again, click `1` on your keyboard or select `mouse->label->atoms` from your VMD main window and obtain atom ID's which will be printed to the VMD terminal or Tk console when selected. To capture the *puckering* of the 7-membered ring, two sets of 4 atoms were selected and highlighted below in *purple* (CV1) or *orange* (CV2). 
 
 
