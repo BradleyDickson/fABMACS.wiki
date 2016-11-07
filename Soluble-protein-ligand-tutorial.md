@@ -5,7 +5,7 @@ As fABMACS can be used to efficiently sample the free energy landscape of ligand
 **Before aBMD simulation, do not use a fABMACS during EM/NVT/NPT equilibration steps**
 
 ## Beginning from ligand bound pose
-Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded degrees of freedom) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
+Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded entropy) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
 
 ### Step 0: House-keeping
 Within your simulation directory, make a new folder that will contain both fABMACS and your aBMD simulation files. This will be referred to as the aBMD folder for the rest of the guide.
