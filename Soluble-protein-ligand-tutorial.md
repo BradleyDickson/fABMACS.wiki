@@ -135,5 +135,6 @@ Where
 20.0 = power scale 
 0 = new aBMD simulation
 ```
+For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature.
 
-To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
+*To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
