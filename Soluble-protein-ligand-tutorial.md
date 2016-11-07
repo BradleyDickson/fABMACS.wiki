@@ -1,14 +1,14 @@
-This tutorial will guide users through the process of setting up, performing and evaluating adaptively biased molecular dynamic (aBMD) simulations for a protein-ligand simulation system. Specifically, we will replicate the studies of BRD4 (bromodomain-containing protein 4) binding to a clinically relevant inhibitor published in the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776). This guide assumes basic familiarity with VMD and GROMACS and will not cover basic ligand parameterization nor system construction/equilibration (we refer users to VMD or GROMACS tutorials for these steps). 
+This tutorial will guide users through the process of setting up, performing and evaluating mollified adaptive biasing potential (mABP) simulations for a protein-ligand simulation system. Specifically, we will replicate the studies of BRD4 (bromodomain-containing protein 4) binding to a clinically relevant inhibitor published in the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776). This guide assumes basic familiarity with VMD and GROMACS and will not cover basic ligand parameterization nor system construction/equilibration (we refer users to VMD or GROMACS tutorials for these steps). 
 
 As fABMACS can be used to efficiently sample the free energy landscape of ligand binding for both known and unknown poses, two walkthroughs are provided below to illustrate usage of different restraint types to explore both scenarios. In the first we assume that a crystallographic position of the protein-ligand compex is available and in the second we assume that no crystallographic bound is available.
 
-**Before aBMD simulation, do not use a fABMACS during EM/NVT/NPT equilibration steps**
+**Before mABP simulation, do not use a fABMACS during EM/NVT/NPT equilibration steps**
 
 ## Beginning from ligand bound pose
 Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded entropy) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
 
 ### Step 0: House-keeping
-Within your simulation directory, make a new folder that will contain both fABMACS and your aBMD simulation files. This will be referred to as the aBMD folder for the rest of the guide.
+Within your simulation directory, make a new folder that will contain both fABMACS and your mABP simulation files. This will be referred to as the mABP folder for the rest of the guide.
 
 ### Step 1: Define the cylinder coordinates
 * After NPT equilibration with native GROMACS (*Not fABMACS*), open the resulting `npt.gro` in VMD and display both the protein and ligand.
@@ -56,7 +56,7 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 
  *If possible try and keep the ligand cylinder within the periodic image to prevent unwanted forces acting on the ligand*
 
-* In your aBMD simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **NM**. So our `cylpoints` will contain:
+* In your mABP simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **NM**. So our `cylpoints` will contain:
 ```
 3.384 
 4.227 
@@ -97,7 +97,7 @@ Info) Added new Atoms label LIG167:NAM
 * With the CV list, edit the contents of `array` in [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) and run `bash getReference.sh isob.gro > Reference`.  Move the reference file to the aMBD directory.
 
 Step 3: Patching and building fABMACS
-* Inside your aBMD simulation folder, [download fABMACS](https://github.com/BradleyDickson/fABMACS) and make a new file in the top fABMACS directory named list. List will contain our atom list: `2096 2098 2104 2102 2100 2106 2107 2108`
+* Inside your mABP simulation folder, [download fABMACS](https://github.com/BradleyDickson/fABMACS) and make a new file in the top fABMACS directory named list. List will contain our atom list: `2096 2098 2104 2102 2100 2106 2107 2108`
 
 * Following instructions in the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 3 cylinder` where:
 ``` 
@@ -111,7 +111,7 @@ cylinder = cylinder restraint type
 ```
 
 ### Step 4: Select Parameters and Running fABMACS
-At this point we should have the following files within our aBMD folder: `cylpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
+At this point we should have the following files within our mABP folder: `cylpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
 
 * Make a new file named `params.in` and add the following information:
 ```
@@ -133,7 +133,7 @@ Where
 7.06275 7.06275 7.06275 = X,Y,Z dimensions of the simulation unit cell (nm)
 1.3 = Cylinder radius (nm)
 20.0 = power scale 
-0 = new aBMD simulation
+0 = new mABP simulation
 ```
 For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature. For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
