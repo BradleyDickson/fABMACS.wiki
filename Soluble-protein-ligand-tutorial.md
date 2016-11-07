@@ -7,6 +7,9 @@ As fABMACS can be used to efficiently sample the free energy landscape of ligand
 ## Beginning from ligand bound pose
 Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded degrees of freedom) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
 
+### Step 0: House-keeping
+Within your simulation directory, make a new folder that will contain both fABMACS and your aBMD simulation files. This will be referred to as the aBMD folder for the rest of the guide.
+
 ### Step 1: Define the cylinder coordinates
 * After NPT equilibration with native GROMACS (*Not fABMACS*), open the resulting `npt.gro` in VMD and display both the protein and ligand.
 * In either the VMD terminal window or Tk console, display the periodic box with `pdb box_draw` which should render as blue box around your protein
@@ -96,7 +99,7 @@ Info) Added new Atoms label LIG167:NAM
 Step 3: Patching and building fABMACS
 * Inside your aBMD simulation folder, [download fABMACS](https://github.com/BradleyDickson/fABMACS) and make a new file in the top fABMACS directory named list. List will contain our atom list: `2096 2098 2104 2102 2100 2106 2107 2108`
 
-* Following instructions on the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 3 cylinder` where:
+* Following instructions in the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 3 cylinder` where:
 ``` 
 480 = the Number of bins that will span the CV space
 8 = total number of atoms in the CVs
