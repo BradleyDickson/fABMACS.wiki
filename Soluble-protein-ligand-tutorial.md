@@ -130,11 +130,11 @@ Where
 0.9 = b 
 0.1 = c
 20.0 = alpha
-7.06275 7.06275 7.06275 = X,Y,Z dimensions of the simulation unit cell
+7.06275 7.06275 7.06275 = X,Y,Z dimensions of the simulation unit cell (nm)
 1.3 = Cylinder radius (nm)
 20.0 = power scale 
 0 = new aBMD simulation
 ```
-For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature.
+For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature. For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
 *To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
