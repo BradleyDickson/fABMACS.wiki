@@ -138,3 +138,10 @@ Where
 For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature. For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
 *To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
+
+### Step 5: Analysis
+Every 50,000 steps, fABMACS will update the following files with information regarding the simulations:
+* fort.88 contains RMSD values for both CV1 and CV2
+** kik
+* fort.81 contains XYZ formatted coordinates for the CV atoms (can be viewed in VMD by loading as an XYZ file)
+* freeE contains 
