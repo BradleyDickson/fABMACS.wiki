@@ -137,6 +137,9 @@ Where
 ```
 For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature. For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
+* RESTRAIN PROTEIN TO PREVENT DRIFT WITHIN BOX RLEASE SCRIPT HERE TO AUTOPICK a-CARBONS AT > 10 ANg away from LIGAND
+
+
 *To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
 
 ### Step 5: Analysis
