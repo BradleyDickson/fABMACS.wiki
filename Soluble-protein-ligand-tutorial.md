@@ -126,7 +126,7 @@ cylinder = cylinder restraint type
 ### Step 4: Selecting Parameters, generating restraints and Running fABMACS
 At this point we should have the following files within our mABP folder: `cylpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
 
-* Make a new file named `params.in` and add the following information:
+* Make a new file named `params.in` in the mABP folder and add the following information:
 ```
 300.0
 0.9
@@ -210,7 +210,7 @@ sphere = sphere restraint type
 ### Step 4: Selecting Parameters, generating restraints and Running fABMACS
 At this point we should have the following files within our mABP folder: `sphpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
 
-* Make a new file named `params.in` and add the following information:
+* Make a new file named `params.in` in the mABP folder and add the following information:
 ```
 300.0
 0.9
