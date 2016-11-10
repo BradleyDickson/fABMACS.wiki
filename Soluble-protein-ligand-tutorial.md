@@ -1,3 +1,5 @@
+Written by Parker de Waal - 2016
+
 This tutorial will guide users through the process of setting up, performing and evaluating mollified adaptive biasing potential (mABP) simulations for a protein-ligand simulation system. Specifically, we will replicate the studies of BRD4 (bromodomain-containing protein 4) binding to a clinically relevant inhibitor published in the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776). This guide assumes basic familiarity with VMD and GROMACS and will not cover basic [ligand parameterization] (http://www.swissparam.ch/) nor system construction/equilibration (we refer users to VMD or [GROMACS tutorials](http://www.bevanlab.biochem.vt.edu/Pages/Personal/justin/gmx-tutorials/complex/index.html) for these steps). 
 
 As fABMACS can be used to efficiently sample the free energy landscape of ligand binding for both known and unknown poses, two walkthroughs are provided below to illustrate usage of different restraint types to explore both scenarios. In the first we assume that a crystallographic position of the protein-ligand compex is available and in the second we assume that no crystallographic bound is available.
@@ -141,10 +143,8 @@ For a detailed explanation of these values, users are encouraged to read the [fA
 
 * To prevent the protein from drifting within the simulation box, we typically restrain alpha carbons greater than 10 angstroms away from the ligand binding pocket. To aid in this process, use [restraintGen.py](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/restraintGen.py) to automatically generate the restraint `.itp` file.
 
-** For all simulations, the simulation must be run in the canonical NVT ensemble
-
 * To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`.
-**Warning: when using fABMACS the simulation must be run in the canonical NVT ensemble!**
+*While not required, mABP simulations are typically performed in the canonical NVT ensemble*
 
 ### Step 5: Analysis
 Every 50,000 steps, fABMACS will update the following files with information regarding the simulations:
