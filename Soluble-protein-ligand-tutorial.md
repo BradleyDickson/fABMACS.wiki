@@ -1,11 +1,11 @@
-This tutorial will guide users through the process of setting up, performing and evaluating mollified adaptive biasing potential (mABP) simulations for a protein-ligand simulation system. Specifically, we will replicate the studies of BRD4 (bromodomain-containing protein 4) binding to a clinically relevant inhibitor published in the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776). This guide assumes basic familiarity with VMD and GROMACS and will not cover basic ligand parameterization nor system construction/equilibration (we refer users to VMD or GROMACS tutorials for these steps). 
+This tutorial will guide users through the process of setting up, performing and evaluating mollified adaptive biasing potential (mABP) simulations for a protein-ligand simulation system. Specifically, we will replicate the studies of BRD4 (bromodomain-containing protein 4) binding to a clinically relevant inhibitor published in the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776). This guide assumes basic familiarity with VMD and GROMACS and will not cover basic [ligand parameterization] (http://www.swissparam.ch/) nor system construction/equilibration (we refer users to VMD or [GROMACS tutorials](http://www.bevanlab.biochem.vt.edu/Pages/Personal/justin/gmx-tutorials/complex/index.html) for these steps). 
 
 As fABMACS can be used to efficiently sample the free energy landscape of ligand binding for both known and unknown poses, two walkthroughs are provided below to illustrate usage of different restraint types to explore both scenarios. In the first we assume that a crystallographic position of the protein-ligand compex is available and in the second we assume that no crystallographic bound is available.
 
 **Before mABP simulation, do not use a fABMACS during EM/NVT/NPT equilibration steps**
 
 ## Beginning from ligand bound pose
-Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded entropy) and increase the efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
+Because a crystallographic pose of the protein-ligand complex is avalible, we will employ a cylindrical restraint on the ligand over the binding pocket to both reduce the sampling space (eliminate unneeded entropy) and increase efficiency of ligand binding/unbinding events with the protein. The corresponding [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) and [isob.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/)
 
 ### Step 0: House-keeping
 Within your simulation directory, make a new folder that will contain both fABMACS and your mABP simulation files. This will be referred to as the mABP folder for the rest of the guide.
@@ -54,7 +54,9 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 * Visually inspect the new cylinder by typing `draw cylinder {33.84 42.27 28.63} {37.38 66.87 4.33} radius 10 resolution 50` in the VMD or Tk console:
 ![cylinder](https://github.com/ParkerdeWaal/fABMACSTutorialImages/blob/master/finalCylinder.png?raw=true)
 
- *If possible try and keep the ligand cylinder within the periodic image to prevent unwanted forces acting on the ligand*
+*It often takes several tries to find the desired cylinder coordinates*
+
+*If possible try and keep the ligand cylinder within the periodic image to prevent unwanted forces acting on the ligand*
 
 * In your mABP simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **nm**. So our `cylpoints` will contain:
 ```
@@ -67,9 +69,9 @@ and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43
 ```
 
 ### Step 2: Pick CV atoms and obtain reference positions
-fABMACS currently supports two RMSD collective variables (CVs). To maximize computational performance, typically select 4 atoms per CV that capture a _____ and  and minimize unneeded degrees of freedom (only use heavy atoms in CVs).
-* Once again, click `1` on your keyboard or select `mouse->label->atoms` from your VMD main window and obtain atom ID's which will be printed to the VMD terminal or Tk console when selected. To capture the *puckering* of the 7-membered ring, two sets of 4 atoms were selected and highlighted below in *purple* (CV1) or *orange* (CV2). 
+fABMACS currently supports two RMSD collective variables (CVs). To maximize computational performance, typically select 4 atoms per CV that both captures the relevant functional groups of the ligand and minimizes unneeded entropy by reducing the degrees of freedom (Tip: only use heavy atoms in CVs).
 
+* Once again, click `1` on your keyboard or select `mouse->label->atoms` from your VMD main window and obtain atom ID's which will be printed to the VMD terminal or Tk console when selected. To capture the *puckering* of the 7-membered ring, two sets of 4 atoms were selected and highlighted below in *purple* (CV1) or *orange* (CV2). 
 
 ![CVsel](https://github.com/ParkerdeWaal/fABMACSTutorialImages/blob/master/CVsel.png?raw=true)
 
