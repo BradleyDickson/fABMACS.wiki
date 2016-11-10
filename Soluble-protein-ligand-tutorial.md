@@ -176,9 +176,22 @@ measure center $sel
 
 ![sphere](https://raw.githubusercontent.com/ParkerdeWaal/fABMACSTutorialImages/master/sphere.png)
 
-* In your mABP simulation folder, save the cylinder points as a text file named `sphpoints` where each line contains a coordinate in **nm**. So our `sphpoints` will contain:
+* In your mABP simulation folder, save the cylinder points as a text file named `sphpoints` where each line contains a coordinate in **nm**. So `sphpoints` will contain:
 ```
 3.506 
 3.548 
 3.538
 ```
+### Step 2: Generate reference position
+Similar to the above tutorial, one can use the [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) script and run `bash getReference.sh isob.gro > Reference`. However, if you want to set the location of the probable binding site without the exact coordinates, use VMD and find a coordinate that represents the center of the ligand binding pocket space and set `Reference` to contain:
+```
+3.420 4.425 2.695
+3.420 4.425 2.695
+3.420 4.425 2.695
+3.420 4.425 2.695
+3.420 4.425 2.695
+3.420 4.425 2.695
+3.420 4.425 2.695
+3.420 4.425 2.695
+```
+
