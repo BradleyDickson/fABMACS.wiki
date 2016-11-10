@@ -172,9 +172,13 @@ If a crystallographic pose of the ligand-bound state is unavailable, the ligand 
 set sel [atomselect top "protein and name CA"]
 measure center $sel	
 ```
-* Draw a sphere by typing `draw sphere {35.06 35.48 35.38} radius 40 resolution 50` in the VMD or Tk console and visually inspect your system to make sure that the ligand is within the sphere and that there is ample room for the ligand to sample the complete protein surface.
+* Draw a sphere by typing `draw sphere {35.06 35.48 35.38} radius 40 resolution 50` in the VMD or Tk console and visually inspect your system to make sure that the ligand is within the sphere and that there is ample room for the ligand to sample the complete protein surface: 
+
+![sphere](https://raw.githubusercontent.com/ParkerdeWaal/fABMACSTutorialImages/master/sphere.png)
 
 * In your mABP simulation folder, save the cylinder points as a text file named `sphpoints` where each line contains a coordinate in **nm**. So our `sphpoints` will contain:
 ```
-35
+3.506 
+3.548 
+3.538
 ```
