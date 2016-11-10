@@ -183,7 +183,7 @@ measure center $sel
 3.538
 ```
 ### Step 2: Generate reference position
-Similar to the above tutorial, one can use the [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) script and run `bash getReference.sh isob.gro > Reference`. However, if you want to set the location of the probable binding site without the exact coordinates, use VMD and find a coordinate that represents the center of the ligand binding pocket space and set `Reference` to contain:
+* Similar to the above tutorial, one can use the [getReference.sh](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/getReference.sh) script and run `bash getReference.sh isob.gro > Reference`. However, if you want to set the location of the probable binding site without the exact coordinates, use VMD and find a coordinate that represents the center of the ligand binding pocket space and set `Reference` to contain:
 ```
 3.420 4.425 2.695
 3.420 4.425 2.695
@@ -194,4 +194,45 @@ Similar to the above tutorial, one can use the [getReference.sh](https://github.
 3.420 4.425 2.695
 3.420 4.425 2.695
 ```
+Step 3: Patching and building fABMACS
+* Inside your mABP simulation folder, [download fABMACS](https://github.com/BradleyDickson/fABMACS) and make a new file in the top fABMACS directory named list. List will contain our atom list: `2096 2098 2104 2102 2100 2106 2107 2108`
 
+* Following instructions in the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 6 sphere` where:
+``` 
+480 = the Number of bins that will span the CV space
+8 = total number of atoms in the CVs
+4 = the number of atoms in CV1
+4 = the number of atoms in CV2
+6 = the maximum value for any RMSD CV (must be larger than sphere to prevent artifacts)
+6 = the RMSD at which point a harmonic restraint will be applied (must be larger than sphere to prevent artifacts)
+sphere = sphere restraint type
+```
+### Step 4: Selecting Parameters, generating restraints and Running fABMACS
+At this point we should have the following files within our mABP folder: `sphpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
+
+* Make a new file named `params.in` and add the following information:
+```
+300.0
+0.9
+0.1
+20.0
+7.06275 7.06275 7.06275
+4.0
+20.0
+0
+```
+Where 
+```
+300.0 = Simulation Temperature (K)
+0.9 = b 
+0.1 = c
+20.0 = alpha
+7.06275 7.06275 7.06275 = X,Y,Z dimensions of the simulation unit cell (nm)
+4.0 = sphere radius (nm)
+20.0 = power scale 
+0 = new mABP simulation
+```
+* To prevent the protein from drifting within the simulation box, we typically restrain a set of alpha carbons either distal from the hypothesized binding site or internal alpha carbons that do not contribute to the ligand binding surface.
+
+* To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`.
+*While not required, mABP simulations are typically performed in the canonical NVT ensemble*
