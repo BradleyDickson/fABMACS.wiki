@@ -52,7 +52,16 @@ Info) z: 28.629999 <--- Z coordinate
 ```
 and draw your first cylinder by typing `draw cylinder {33.84 42.27 28.63} {34.43 46.37 24.58} radius 10  resolution 50` in the VMD terminal or Tk window. To make the cylinder transparent, type `draw material Transparent`.
 
-* To extend the cylinder, use `ipython -i` [scaleLine.py](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/scaleLine.py) (or any [other solution](http://stackoverflow.com/questions/25012103/extending-a-line-between-2-points-in-3d-space)) by setting `A = np.array([33.84,42.27,28.63])` and `B = np.array([34.43,46.37,24.58])` and running `extendB(6)`. The new coordinates for point B will be printed out to the console. 
+* To extend the cylinder, use `ipython -i` [scaleLine.py](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/scaleLine.py) (or any [other solution](http://stackoverflow.com/questions/25012103/extending-a-line-between-2-points-in-3d-space)) by setting `A = np.array([33.84,42.27,28.63])` and `B = np.array([34.43,46.37,24.58])` and running `extendB(6)`. The new coordinates for point B will be printed out to the console. Alternatively, use the following Tk console commands to extend the cylinder along a normal vector:
+
+```
+make a normal pointing at p1: n = (p1-p2)/|p1-p2|
+
+then displace p1 by a stepsize d, along this normal:
+
+the_new_p1 = p1+ d*n
+```
+
 * Visually inspect the new cylinder by typing `draw cylinder {33.84 42.27 28.63} {37.38 66.87 4.33} radius 10 resolution 50` in the VMD or Tk console:
 ![cylinder](https://github.com/ParkerdeWaal/fABMACSTutorialImages/blob/master/finalCylinder.png?raw=true)
 
