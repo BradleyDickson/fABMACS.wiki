@@ -139,14 +139,9 @@ Where
 ```
 For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) and other [supporting literature](http://scitation.aip.org/content/aip/journal/jcp/143/23/10.1063/1.4937939). For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
-* To prevent the protein from drifting within the simulation box, restrain alpha carbons greater than 10 angstroms away form the ligand binding pocket using `
+* To prevent the protein from drifting within the simulation box, we typically restrain alpha carbons greater than 10 angstroms away from the ligand binding pocket. To aid in this process, use [restraintGen.py](https://github.com/BradleyDickson/fABMACS/blob/master/fABscripts/restraintGen.py) to automatically generate the restraint `.itp` file.
 
-for the protein where alpha carbons greater than 10 angstroms away from the ligand binding pocket 
-
-alpha carbons greater than 10 angstroms away from the ligand binding pocket  
-
-** Requires NVT FOR PRODUCTION SIMULATIONS
-
+** For all simulations, the simulation must be run in the canonical NVT ensemble
 
 *To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
 
