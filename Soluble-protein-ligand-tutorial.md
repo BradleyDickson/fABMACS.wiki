@@ -137,7 +137,7 @@ Where
 20.0 = power scale 
 0 = new mABP simulation
 ```
-For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) or other supporting literature. For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
+For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) and other [supporting literature](http://scitation.aip.org/content/aip/journal/jcp/143/23/10.1063/1.4937939). For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
 * RESTRAIN PROTEIN TO PREVENT DRIFT WITHIN BOX RLEASE SCRIPT HERE TO AUTOPICK a-CARBONS AT > 10 ANg away from LIGAND
 ** Requires NVT FOR PRODUCTION SIMULATIONS
