@@ -143,7 +143,8 @@ For a detailed explanation of these values, users are encouraged to read the [fA
 
 ** For all simulations, the simulation must be run in the canonical NVT ensemble
 
-*To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`. 
+* To start fABMACS, simply run generate your TPR file as normal and run `./fABMACS/install/location/mdrun_mpi -deffnm BMDsim1`.
+**Warning: when using fABMACS the simulation must be run in the canonical NVT ensemble!**
 
 ### Step 5: Analysis
 Every 50,000 steps, fABMACS will update the following files with information regarding the simulations:
