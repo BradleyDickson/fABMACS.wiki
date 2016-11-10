@@ -112,7 +112,7 @@ Step 3: Patching and building fABMACS
 cylinder = cylinder restraint type
 ```
 
-### Step 4: Select Parameters and Running fABMACS
+### Step 4: Selecting Parameters, generating restraints and Running fABMACS
 At this point we should have the following files within our mABP folder: `cylpoints` & `Reference` as well as a folder containing our patched and compiled fABMACS. 
 
 * Make a new file named `params.in` and add the following information:
@@ -139,7 +139,12 @@ Where
 ```
 For a detailed explanation of these values, users are encouraged to read the [fABMACS manuscript](http://scitation.aip.org/content/aip/journal/jcp/145/15/10.1063/1.4964776) and other [supporting literature](http://scitation.aip.org/content/aip/journal/jcp/143/23/10.1063/1.4937939). For general usage, most users will only need to adjust the `X,Y,Z` dimensions and the `cylinder radius`
 
-* RESTRAIN PROTEIN TO PREVENT DRIFT WITHIN BOX RLEASE SCRIPT HERE TO AUTOPICK a-CARBONS AT > 10 ANg away from LIGAND
+* To prevent the protein from drifting within the simulation box, restrain alpha carbons greater than 10 angstroms away form the ligand binding pocket using `
+
+for the protein where alpha carbons greater than 10 angstroms away from the ligand binding pocket 
+
+alpha carbons greater than 10 angstroms away from the ligand binding pocket  
+
 ** Requires NVT FOR PRODUCTION SIMULATIONS
 
 
