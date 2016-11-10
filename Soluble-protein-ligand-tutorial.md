@@ -172,7 +172,9 @@ If a crystallographic pose of the ligand-bound state is unavailable, the ligand 
 set sel [atomselect top "protein and name CA"]
 measure center $sel	
 ```
+* Draw a sphere by typing `draw sphere {35.06 35.48 35.38} radius 40 resolution 50` in the VMD or Tk console and visually inspect your system to make sure that the ligand is within the sphere and that there is ample room for the ligand to sample the complete protein surface.
 
-
-* Change your VMD selection type to atoms by clicking `1` on your keyboard or by selecting `mouse->label->atoms` from your VMD main window. Visualizing a path that will become a cylinder, select any two atoms in your system and obtain their coordinates from the VMD terminal window.
-For this example, I have selected two atoms from [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) within the ligand named `CAO` and `NAH` which are draw here as spheres: ![atomSelection](https://raw.githubusercontent.com/ParkerdeWaal/fABMACSTutorialImages/master/atomSelection.png)
+* In your mABP simulation folder, save the cylinder points as a text file named `sphpoints` where each line contains a coordinate in **nm**. So our `sphpoints` will contain:
+```
+35
+```
