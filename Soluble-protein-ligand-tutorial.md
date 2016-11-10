@@ -67,7 +67,7 @@ the_new_p1 = p1+ d*n
 
 *It often takes several tries to find the desired cylinder coordinates*
 
-*If possible try and keep the ligand cylinder within the periodic image to prevent unwanted interactions with other images
+*If possible try and keep the ligand cylinder within the periodic image to prevent unwanted interactions with other images*
 
 * In your mABP simulation folder, save the cylinder points as a text file named `cylpoints` where each line contains a coordinate in **nm**. So our `cylpoints` will contain:
 ```
