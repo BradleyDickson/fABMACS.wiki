@@ -162,3 +162,17 @@ Every 50,000 steps, fABMACS will update the following files with information reg
 * freeE contains the 3d free energy landscape in kcal/mol. To plot with gnuplot `plot'freeE' u 1:2:3 w image`
 
 ## Beginning from apo pose
+If a crystallographic pose of the ligand-bound state is unavailable, the ligand can be placed in the solvent and spherical restraint can be used to allow sampling of the entire ligand surface. This tutorial is largely the same and as such will only include how to define the sphere and how to compile fABMACS with spherical restraints. The corresponding [outside.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/OUTside.gro) and [outside.cpt](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/OUTside.cpt) files for this tutorial can be found [here](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/).
+
+### Step 1: Define the sphere coordinates
+* After NPT equilibration with native GROMACS (*Not fABMACS*), open the resulting `npt.gro` in VMD and display both the protein and ligand.
+* In either the VMD terminal window or Tk console, display the periodic box with `pdb box_draw` which should render as blue box around your protein
+* Either select a central atom within the protein by by clicking `1` on your keyboard or by selecting `mouse->label->atoms` from your VMD main window, or calculate the center-of-geometry using the following VMD/Tk console commands: 
+```
+set sel [atomselect top "protein and name CA"]
+measure center $sel	
+```
+
+
+* Change your VMD selection type to atoms by clicking `1` on your keyboard or by selecting `mouse->label->atoms` from your VMD main window. Visualizing a path that will become a cylinder, select any two atoms in your system and obtain their coordinates from the VMD terminal window.
+For this example, I have selected two atoms from [isob.gro](https://github.com/BradleyDickson/fABMACS/blob/master/RUNdirs/RErun/isob.gro) within the ligand named `CAO` and `NAH` which are draw here as spheres: ![atomSelection](https://raw.githubusercontent.com/ParkerdeWaal/fABMACSTutorialImages/master/atomSelection.png)
