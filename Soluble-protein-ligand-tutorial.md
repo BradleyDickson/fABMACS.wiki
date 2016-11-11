@@ -194,7 +194,7 @@ measure center $sel
 3.420 4.425 2.695
 3.420 4.425 2.695
 ```
-Step 3: Patching and building fABMACS
+### Step 3: Patching and building fABMACS
 * Inside your mABP simulation folder, [download fABMACS](https://github.com/BradleyDickson/fABMACS) and make a new file in the top fABMACS directory named list. List will contain our atom list: `2096 2098 2104 2102 2100 2106 2107 2108`
 
 * Following instructions in the [to build](https://github.com/BradleyDickson/fABMACS#to-build) section, we will patch with the follow command `./PATCHscript.sh 480 8 4 4 6 6 sphere` where:
